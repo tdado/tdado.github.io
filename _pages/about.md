@@ -6,32 +6,21 @@ author_profile: true
 classes: wide
 ---
 <style>
-  /* Make sure the container enforces side-by-side layout */
   .about-container {
     display: flex;
-    align-items: flex-start; /* Aligns text and image to the top */
-    justify-content: flex-start; /* Ensures text and image stay in place */
-    gap: 40px; /* Ensures space between text and image */
-    max-width: 1100px; /* Prevents excessive width */
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+    max-width: 1100px;
     width: 100%;
-    margin: 0 auto; /* Centers the container */
+    margin: 0 auto;
   }
 
-  /* Force text to take a reasonable amount of width */
   .about-text {
-    width: 65%; /* Prevents text from taking full width */
-    max-width: 700px; /* Prevents excessive stretching */
+    width: 65%;
+    max-width: 700px;
     line-height: 1.6;
     font-size: 1.1em;
-  }
-
-  .about-img {
-    margin-top: 0px;
-    height: 320px;
-    width: 210px;
-    object-fit: cover;
-    flex-shrink: 0;
-    border-radius: 0 !important;
   }
 
   .about-figure {
@@ -42,27 +31,77 @@ classes: wide
   }
 
   .about-caption {
-    margin-top: 8px;
-    margin-bottom: 4px;
+    margin: 8px 0 4px;
     font-size: 0.85em;
     color: #666;
-    text-align: center;
+    text-align: left;
   }
 
+  .about-media {
+    position: relative;
+    width: 210px;
+    height: 320px;
+    cursor: pointer;
+  }
+
+  .about-media img,
+  .about-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 0 !important;
+  }
+
+  .about-media video {
+    opacity: 0;
+    pointer-events: none;
+    object-fit: contain;
+    background: black;
+  }
+
+  .about-media:hover video,
+  .about-container:has(.snowboard-trigger:hover)
+  .about-media video {
+    opacity: 1;
+  }
+
+  .research-highlight,
+  .snowboard-trigger {
+    color: #174C87;
+  }
+
+  .research-highlight {
+    font-weight: 500;
+  }
+
+  .snowboard-trigger {
+    cursor: pointer;
+    border-bottom: 1px dotted;
+  }
+
+  /* Dark mode */
+  body.dark .research-highlight,
+  body.dark .snowboard-trigger {
+    color: #82B1E0;
+  }
+
+  body.dark .about-caption {
+    color: #aaa;
+  }
+
+  /* Mobile */
   @media (max-width: 768px) {
     .about-container {
       flex-direction: column;
       align-items: center;
-      text-align: center;
+      text-align: left;
     }
+
     .about-text {
       width: 90%;
-    }
-    .about-img {
-      margin-top: 10px;
-      width: 70%;
-      height: auto;
-      object-fit: contain;
     }
   }
 </style>
@@ -71,14 +110,36 @@ classes: wide
 <div class="about-container">
   <div class="about-text">
     <p id="about">
-        Thirza Dado is a postdoctoral researcher at the <a href="https://www.predictivebrainlab.com/">Predictive Brain Lab</a> of prof. Floris de Lange at the <a href="https://www.ru.nl/en/donders-institute">Donders Institute for Brain, Cognition and Behaviour</a> of the <a href="https://www.ru.nl/en">Radboud University</a>, where she works on curiosity in biological and artificial systems. Curiosity is the intrinsic drive to seek information and engage with the unknown. Its reward lies in the intellectual satisfaction of knowing, a fulfillment that comes from within rather than from external incentives like money or praise. <br><br>
-        
-        Previously, she completed her PhD on neural coding with synthesized reality, which was funded by a personal top-talent fellowship. Before that, she obtained double master’s degrees in artificial intelligence and cognitive neuroscience with cum laude. Outside the lab, she loves snowboarding in winter and roadtripping the Atlantic coast in summer.
-    </p> 
+        I am a NeuroAI researcher at the Donders Institute who is curious about curiosity: what drives us to engage with the unknown? To understand how we go <span class="research-highlight">from seeing to seeking</span>, I let humans and artificial agents explore gamified environments, and study how their beliefs about the world shape what they choose to find next. In a parallel line of research, I ask how the brain learns what to expect from the visual world, using deep neural networks to study how <span class="research-highlight">contextual (un)predictability</span> shapes neural responses in mouse visual cortex.
+<br><br>
+        During my <a href="/thesis/">PhD</a>, I used generative AI to reconstruct visual experiences from brain activity. Before that, I obtained double master’s degrees in artificial intelligence and cognitive neuroscience, both cum laude. Outside the lab, I keep finding new things to fall in love with. Lately, it's been music, but winter is still reserved for <span class="snowboard-trigger"
+  onmouseenter="document.querySelector('.about-media video').play()"
+  onmouseleave="document.querySelector('.about-media video').pause()">
+  snowboarding</span>.
+  </p> 
   </div>
-  <figure class="about-figure">
-  <img class="about-img" src="/assets/images/SB.jpeg" alt="How snowboarding's going.">
-  <figcaption class="about-caption">Winter <3</figcaption>
+<figure class="about-figure">
+  <div class="about-media"
+    onmouseenter="this.querySelector('video').play()"
+    onmouseleave="this.querySelector('video').pause()"
+    onclick="const v = this.querySelector('video');
+             v.muted = !v.muted">
+
+    <img class="about-img"
+      src="/assets/images/SB.jpeg">
+
+    <video class="about-img"
+      loop muted playsinline preload="auto"
+      onloadedmetadata="this.playbackRate = 1.5">
+    <source
+      src="{{ '/assets/images/SB.mp4' | relative_url }}"
+      type="video/mp4">
+    </video>
+
+  </div>
+  <figcaption class="about-caption">
+    Winter &lt;3
+  </figcaption>
 </figure>
 
 </div>
