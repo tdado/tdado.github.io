@@ -189,13 +189,19 @@ author_profile: true
     (<a href="https://slides.com/thidad/neat-26/fullscreen?token=08IRKIu6" target="_blank">slides</a>,
     <a href="/assets/files/NEAT.pdf" target="_blank">poster</a>)
   </div>
-
 </div>
-
-
 
 <h2 class="collapsible" style="color: #5B5EA6; cursor: pointer;">Research</h2>
 <ul style="display:none;">
+    <li style="list-style: none; margin-bottom: 20px;">
+      <a href="https://scholar.google.com/citations?user=hv8sdFwAAAAJ&amp;hl=en"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="font-size: 0.9em; font-weight: 600;">
+        Google Scholar ↗
+      </a>
+    </li>
+
     <li style="list-style-type: square">
         <b>Dado, T.</b>, de Lange, F., Berlot, E. (2025). <a href="/work/seeking">From seeing to seeking: belief-based exploration in gamified environments.</a> In Conference on Cognitive Computational Neuroscience. 
     </li> 
